@@ -1,0 +1,5 @@
+Model,Accuracy,Precision,Recall,F1-Score,ROC-AUC,PR-AUC
+RandomForest_Balanced,0.9892,0.9885,1.0,0.9942,1.0,1.0
+HistGradientBoosting,0.9865,0.9856,1.0,0.9928,0.9846,0.9979
+RandomForest_SMOTE,0.9838,0.9828,1.0,0.9913,1.0,1.0
+LogisticRegression,0.9135,0.9829,0.9226,0.9518,0.9177,0.9913
