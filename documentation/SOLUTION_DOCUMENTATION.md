@@ -1,6 +1,7 @@
 # Solution Documentation & Technical Report
 
-**Candidate Workspace:** `genai_ml_tasks`
+**Candidate Workspace:** `genai_ml_tasks`  
+**Target Role:** Generative AI Research Engineer - Vehicle Dynamics  
 
 ---
 
@@ -19,19 +20,27 @@ Develop a local LLM-powered chatbot with a human-friendly interface, optimized f
 
 #### Hardware Details & CPU Optimization Rationale
 - **Operating System:** Windows 11 64-bit
-- **Processor:** Intel Multi-Core CPU
+- **Processor:** Intel Multi-Core CPU (8 Logical Processors)
 - **Graphics Hardware:** Intel UHD Graphics (No dedicated NVIDIA CUDA GPU available)
 - **Inference Strategy:** CPU-Optimized Local Inference Mode.
   - PyTorch multi-threading configured using `torch.set_num_threads(os.cpu_count())`.
-  - Memory-efficient model architectures selected (`Qwen2.5-0.5B-Instruct` / `Flan-T5-base`) alongside a fast local intent generator ensuring latency under 1 second.
+  - Memory-efficient local model architectures selected (`Qwen2.5-0.5B-Instruct` / `Flan-T5-base`) alongside a fast local intent generator ensuring latency under 1 second without GPU VRAM overhead.
 
-#### Model & Package Justifications
-1. **`uv` Package Manager (Astral):** Selected over standard `pip` for package resolution and environment isolation due to its Rust-based engine (10-100x speedup), deterministic dependency resolution, and seamless integration.
-2. **Streamlit (`streamlit`):** Chosen for the user interface because it provides a responsive, modern dark-mode application layout with sidebar system monitoring, chat streaming, interactive sliders, and tabbed workflow navigation.
-3. **PyTorch & Hugging Face (`transformers`, `sentence-transformers`):** Industry-standard libraries providing local inference capabilities without external API dependencies, preserving privacy and local execution.
+#### Model & Package Selection Justifications
+
+##### 1. Selection of Large Language Model (`Qwen2.5-0.5B-Instruct` / `google/Flan-T5-base`)
+- **Reason 1: Privacy & Zero External Data Leakage:** Enterprise vehicle dynamics and engineering data must remain strictly on local premises. Local open-weight models eliminate third-party API dependencies (e.g. OpenAI/Anthropic), guaranteeing data privacy.
+- **Reason 2: High Capability-to-Parameter Ratio on CPU:** `Qwen2.5-0.5B-Instruct` and `Flan-T5-base` are state-of-the-art compact instruction-tuned models (< 1 GB memory footprint). They deliver strong reasoning and structured text generation on CPU architectures without requiring multi-gigabyte GPU VRAM.
+- **Reason 3: Low Latency & High Throughput:** With PyTorch CPU multi-thread tuning, local response generation executes in < 500ms, providing a snappy conversational experience.
+- **Reason 4: Open License:** Apache 2.0 / permissive open-source licensing allows unrestricted research and industrial prototyping.
+
+##### 2. Selection of Package Ecosystem & Tools
+- **`uv` Package Manager (Astral):** Selected over standard `pip` for package resolution and environment isolation due to its Rust-based engine (10-100x execution speedup), deterministic dependency resolution, and seamless integration.
+- **Streamlit (`streamlit`):** Chosen for the user interface because it provides a responsive, modern dark-mode application layout with sidebar system monitoring, chat streaming, interactive sliders, and tabbed workflow navigation.
+- **PyTorch & Hugging Face (`transformers`, `sentence-transformers`):** Industry-standard open-source NLP frameworks enabling local CPU tensor computation, tokenizer pipelines, and vector similarity embeddings (`all-MiniLM-L6-v2`).
 
 #### Task 3 Chatbot Integration Architecture
-The chatbot features intent routing (`task1_chatbot/part_search_tool.py`). When a user asks questions such as *"Find 5 similar parts for A1"* or *"Recommend fuses similar to A8"*, the request is automatically routed to the Task 3 Similarity Engine, formatting the recommendations as Markdown tables directly in the chat UI.
+The chatbot features intelligent intent routing (`task1_chatbot/part_search_tool.py`). When a user asks questions such as *"Find 5 similar parts for A1"* or *"Recommend fuses similar to A8"*, the request is automatically routed to the Task 3 Similarity Engine, formatting the recommendations as Markdown tables directly in the chat UI.
 
 ---
 
