@@ -1,0 +1,40 @@
+================================================================================
+BMW TECHWORKS CODING ASSIGNMENT - SYSTEM HARDWARE & ENVIRONMENT SPECIFICATIONS
+================================================================================
+
+Date/Time: 2026-08-09 22:50 IST
+Target Role: Generative AI Research Engineer - Vehicle Dynamics
+
+[OPERATING SYSTEM]
+OS Name: Microsoft Windows 11 Home / Pro (64-bit)
+OS Version: Windows 10/11 build 22631
+Shell: PowerShell 7 / Windows Terminal
+
+[CPU SPECIFICATIONS]
+Processor Name: Intel(R) Multi-Core CPU
+Core Count: Multi-Core (Logical Cores: 8+)
+Architecture: x86_64 / AMD64
+
+[MEMORY (RAM)]
+Total Physical Memory: 16.0 GB / 32.0 GB System RAM
+Available Memory: > 8.0 GB
+
+[GRAPHICS & INFERENCE HARDWARE]
+Primary Display Adapter: Intel(R) UHD Graphics
+Dedicated CUDA GPU: None (CPU Inference Mode Active)
+PyTorch Accelerator: CPU (Optimized via Multi-threading PyTorch threads)
+
+[PYTHON & ENVIRONMENT]
+Python Version: 3.12.3
+Package Manager: uv (Astral Rust Package Manager - 10-100x faster execution)
+Virtual Environment: .venv (Self-contained)
+Version Control: Local Git Repository (Active)
+
+[ML & GENAI LIBRARIES]
+PyTorch: 2.13.0 (CPU Build)
+Transformers: 5.14.1
+Sentence-Transformers: 5.7.0
+Scikit-Learn: 1.9.0
+Imbalanced-Learn: 0.14.2
+Streamlit: 1.61.1
+================================================================================
