@@ -1,11 +1,10 @@
 """
-Task 2: Detailed Model Evaluation & Plot Generation
+Task 2: Classification Model Evaluation & Diagnostic Visualizations
 
 Generates:
-1. Confusion Matrix
-2. ROC Curve & Precision-Recall Curve
-3. Feature Importances Chart
-4. Structured Evaluation Summary Report
+1. Confusion Matrix plot (confusion_matrix.png)
+2. ROC Curve & Precision-Recall Curve (roc_pr_curves.png)
+3. Top 15 Feature Importances plot (feature_importance.png)
 """
 
 import os
@@ -15,15 +14,21 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import (
-    confusion_matrix, ConfusionMatrixDisplay, classification_report,
+    confusion_matrix, classification_report,
     roc_curve, auc, precision_recall_curve, average_precision_score
 )
 
 from task2_classification.eda_and_preprocessing import preprocess_data
 
 
-def generate_evaluation_artifacts(data_dir: str, models_dir: str):
+def generate_evaluation_artifacts(data_dir: str = None, models_dir: str = None):
     """Load trained best model and generate plots and classification reports."""
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if data_dir is None:
+        data_dir = os.path.join(base_dir, "data")
+    if models_dir is None:
+        models_dir = os.path.join(base_dir, "task2_classification", "models")
+
     model_path = os.path.join(models_dir, "best_model.pkl")
     preprocessor_path = os.path.join(models_dir, "preprocessor.pkl")
     metadata_path = os.path.join(models_dir, "metadata.pkl")
@@ -95,7 +100,7 @@ def generate_evaluation_artifacts(data_dir: str, models_dir: str):
         top_importances = importances[indices]
 
         plt.figure(figsize=(10, 6))
-        sns.barplot(x=top_importances, y=top_features, palette='viridis')
+        sns.barplot(x=top_importances, y=top_features, hue=top_features, legend=False, palette='viridis')
         plt.title(f"Top 15 Feature Importances ({best_model_name})")
         plt.xlabel("Importance Score")
         plt.tight_layout()
@@ -107,6 +112,4 @@ def generate_evaluation_artifacts(data_dir: str, models_dir: str):
 
 
 if __name__ == "__main__":
-    base_data = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\bmw_tasks"
-    models_dir = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\task2_classification\models"
-    generate_evaluation_artifacts(base_data, models_dir)
+    generate_evaluation_artifacts()

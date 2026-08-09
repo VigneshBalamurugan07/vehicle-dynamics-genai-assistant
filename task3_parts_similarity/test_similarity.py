@@ -1,5 +1,5 @@
 """
-Verification Script for Task 3: Part Similarity Search
+Verification Harness for Task 3: Part Similarity Search
 """
 
 import os
@@ -7,7 +7,8 @@ from task3_parts_similarity.part_recommender import PartRecommender
 
 
 def test_part_similarity():
-    csv_path = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\bmw_tasks\Parts.csv"
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    csv_path = os.path.join(base_dir, "data", "Parts.csv")
     recommender = PartRecommender(csv_path)
 
     test_ids = ['A1', 'A3', 'A8', 'A15']

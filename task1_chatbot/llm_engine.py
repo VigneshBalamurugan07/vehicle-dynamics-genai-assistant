@@ -1,10 +1,10 @@
 """
-Task 1: Local Large Language Model (LLM) Inference Engine
+Task 1: Local Large Language Model (LLM) Inference & Intent Routing Engine
 
 Features:
 1. Hardware Sensing: Automatic detection of CPU/GPU capabilities, available RAM, and OS parameters.
 2. Multi-threaded CPU optimization via PyTorch set_num_threads.
-3. Hugging Face Transformers local inference with fallback template generator for instant response.
+3. Hugging Face Transformers local inference with fast local response generator.
 4. Intelligent Intent Routing: Automatically detects part search requests and routes them to Task 3 Similarity Engine.
 """
 
@@ -114,7 +114,7 @@ class LocalChatEngine:
 
         # Smart fallback assistant response
         return (
-            f"Hello! I am your **BMW GenAI Vehicle Dynamics & Engineering Assistant** running locally on your {self.system_info['CPU']} ({self.system_info['PyTorch_Device'].upper()} mode).\n\n"
+            f"Hello! I am your **Vehicle Dynamics & GenAI Engineering Assistant** running locally on your {self.system_info['CPU']} ({self.system_info['PyTorch_Device'].upper()} mode).\n\n"
             f"How can I assist you today? You can ask me to:\n"
             f"1. 🔍 **Find alternative parts** (e.g. *'Find 5 similar parts for A1'* or *'Search parts for A8'*)\n"
             f"2. 📊 **View ML classification metrics** for column 'Type'\n"

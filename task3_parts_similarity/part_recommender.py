@@ -1,16 +1,11 @@
 """
-Task 3: Similarity Search Engine for Alternative Fictitious Parts
-
-Objective:
-Find top 5 alternative fictitious parts for any part in Parts.csv based on similarity.
+Task 3: Hybrid TF-IDF & Transformer Semantic Part Similarity Search Engine
 
 Methodology:
-1. Feature Construction: Combines DESCRIPTION (when available) with normalized technical specs
-   (Material, Size, Application, Characteristic, Rated Current, Rated Voltage, Mounting) to handle missing descriptions (33.6% of data).
-2. Similarity Metrics:
-   - Primary: TF-IDF N-gram Vectorization + Cosine Similarity (Fast, precise spec matching).
-   - Secondary: Dense Embeddings (Sentence Transformers all-MiniLM-L6-v2) for semantic intent context.
-3. Excludes target query part from output results.
+1. Reads Parts.csv from the data/ directory.
+2. Combines DESCRIPTION with normalized technical spec attributes (Material, Size, Rating, Mounting, Current, Voltage)
+   to resolve missing descriptions (33.6% missingness).
+3. Evaluates similarity using TF-IDF N-gram cosine similarity and Dense Sentence Transformers (all-MiniLM-L6-v2).
 """
 
 import os
@@ -24,7 +19,11 @@ from sklearn.metrics.pairwise import cosine_similarity
 class PartRecommender:
     """Part Recommendation Engine utilizing hybrid text and specification similarity matching."""
 
-    def __init__(self, csv_path: str):
+    def __init__(self, csv_path: str = None):
+        if csv_path is None:
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            csv_path = os.path.join(base_dir, "data", "Parts.csv")
+
         self.csv_path = csv_path
         if not os.path.exists(csv_path):
             raise FileNotFoundError(f"Parts file not found: {csv_path}")
@@ -156,8 +155,7 @@ class PartRecommender:
 
 
 if __name__ == "__main__":
-    parts_csv = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\bmw_tasks\Parts.csv"
-    recommender = PartRecommender(parts_csv)
+    recommender = PartRecommender()
 
     print("\n--- Example 1: Similar parts for Part ID 'A1' ---")
     rec_a1 = recommender.find_similar_parts('A1', top_n=5)
@@ -166,7 +164,3 @@ if __name__ == "__main__":
     print("\n--- Example 2: Similar parts for Part ID 'A8' (Missing Description) ---")
     rec_a8 = recommender.find_similar_parts('A8', top_n=5)
     print(rec_a8.to_string(index=False))
-
-    print("\n--- Example 3: Similar parts for Text Query 'Slow blow 250V 5x20mm ceramic' ---")
-    rec_text = recommender.find_similar_parts('Slow blow 250V 5x20mm ceramic', top_n=5)
-    print(rec_text.to_string(index=False))

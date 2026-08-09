@@ -1,11 +1,10 @@
 """
-Master Pipeline Script for BMW GenAI & ML Coding Assignment
+Master Execution & Verification Runner
 
-Executes all pipeline components end-to-end:
+Executes all task pipelines end-to-end:
 1. Task 2: Data Preprocessing, ML Model Training, Evaluation Artifact Generation
 2. Task 3: Descriptive Data Analysis & Part Similarity Recommendations
 3. Tasks 4 & 5: Executes Pytest Unit Test Suite for Hour Calculators
-4. Displays Local Hardware and Git Repository Status
 """
 
 import sys
@@ -16,10 +15,10 @@ import subprocess
 
 def run_pipeline(launch_ui: bool = False):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    data_dir = os.path.join(base_dir, "bmw_tasks")
+    data_dir = os.path.join(base_dir, "data")
 
     print("=" * 80)
-    print("BMW TECHWORKS GENAI & ML ASSIGNMENT - MASTER PIPELINE RUNNER")
+    print("GENAI & ML TASKS ASSIGNMENT - MASTER PIPELINE RUNNER")
     print("=" * 80)
 
     # Step 1: Execute Task 2 ML Classification Pipeline
@@ -77,7 +76,7 @@ def run_pipeline(launch_ui: bool = False):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="BMW Coding Assignment Pipeline Runner")
+    parser = argparse.ArgumentParser(description="GenAI Coding Assignment Pipeline Runner")
     parser.add_argument("--ui", action="store_true", help="Automatically launch Streamlit web app after pipeline execution")
     args = parser.parse_args()
 

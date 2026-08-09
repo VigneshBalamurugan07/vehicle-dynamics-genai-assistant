@@ -3,6 +3,7 @@ Task 1 Integration: Part Search Tool for Chatbot
 
 Connects Task 3 PartRecommender to Task 1 Chatbot System, allowing the chatbot to process
 queries like 'Find 5 similar parts to A1' or 'Search alternative 250V ceramic fuses'.
+Reads dataset from the data/ directory.
 """
 
 import os
@@ -17,7 +18,8 @@ def get_recommender_instance(csv_path: str = None) -> PartRecommender:
     global _RECOMMENDER_INSTANCE
     if _RECOMMENDER_INSTANCE is None:
         if csv_path is None:
-            csv_path = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\bmw_tasks\Parts.csv"
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            csv_path = os.path.join(base_dir, "data", "Parts.csv")
         _RECOMMENDER_INSTANCE = PartRecommender(csv_path)
     return _RECOMMENDER_INSTANCE
 

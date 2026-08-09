@@ -1,15 +1,13 @@
 """
-Task 2: Train and Benchmark Machine Learning Classifiers for 'Type' Prediction
+Task 2: Machine Learning Classifiers Training & Model Selection for 'Type' Prediction
 
-Models Evaluated:
-1. Logistic Regression (L2 penalized, class_weight='balanced')
-2. Random Forest Classifier (100 trees, class_weight='balanced')
-3. HistGradientBoosting Classifier (with class weighting & native missing value handling)
-4. Random Forest + SMOTE (Synthetic Minority Over-sampling)
+Evaluates and compares:
+1. Logistic Regression (class_weight='balanced')
+2. Random Forest Classifier (class_weight='balanced')
+3. HistGradientBoosting Classifier (with class weights)
+4. Random Forest + SMOTE Oversampling
 
-Metrics Reported:
-- Accuracy, Precision, Recall, F1-Score, ROC-AUC, PR-AUC
-- Selects best model based on ROC-AUC & F1-Score on imbalanced target.
+Saves trained model artifacts to task2_classification/models/ directory.
 """
 
 import os
@@ -20,15 +18,21 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
-    roc_auc_score, average_precision_score, classification_report
+    roc_auc_score, average_precision_score
 )
 from imblearn.over_sampling import SMOTE
 
 from task2_classification.eda_and_preprocessing import preprocess_data
 
 
-def train_and_evaluate_models(data_dir: str, output_dir: str):
+def train_and_evaluate_models(data_dir: str = None, output_dir: str = None):
     """Train multiple classifiers, benchmark metrics, save best model and preprocessor."""
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if data_dir is None:
+        data_dir = os.path.join(base_dir, "data")
+    if output_dir is None:
+        output_dir = os.path.join(base_dir, "task2_classification", "models")
+
     os.makedirs(output_dir, exist_ok=True)
 
     data = preprocess_data(data_dir)
@@ -117,6 +121,4 @@ def train_and_evaluate_models(data_dir: str, output_dir: str):
 
 
 if __name__ == "__main__":
-    base_data = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\bmw_tasks"
-    output_dir = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\task2_classification\models"
-    train_and_evaluate_models(base_data, output_dir)
+    train_and_evaluate_models()

@@ -1,11 +1,12 @@
 """
-Task 2: Data Preprocessing and Feature Engineering for Binary Classification of 'Type'
+Task 2: Data Preprocessing & Feature Engineering for Binary Classification of 'Type'
 
-Key Data Findings:
-1. Semicolon ';' delimiter used in both table_1.csv and table_2.csv.
-2. 370 rows are 100% duplicate records across both tables. Deduplication yields 3,700 clean unique rows matching 1-to-1 on 'ID'.
-3. Target 'Type' distribution: 'y' = 3,414 (92.3%) vs 'n' = 286 (7.7%). Imbalanced dataset!
-4. Missing values present in columns 'ZIK', 'NKJUD', 'LPI', 'UIO', and 'OIN'.
+This module handles:
+1. Loading table_1.csv and table_2.csv from the 'data/' directory.
+2. Merging tables on unique identifier 'ID'.
+3. Deduplication of 370 duplicate records (yielding 3,700 clean unique rows).
+4. Imputation of numerical missing values (median) and categorical values ('Missing').
+5. Feature scaling and one-hot encoding for model training.
 """
 
 import os
@@ -19,8 +20,12 @@ from sklearn.pipeline import Pipeline
 import joblib
 
 
-def load_and_merge_data(data_dir: str) -> pd.DataFrame:
-    """Load table_1.csv and table_2.csv, drop duplicate rows, and merge on ID."""
+def load_and_merge_data(data_dir: str = None) -> pd.DataFrame:
+    """Load table_1.csv and table_2.csv from data directory, drop duplicate rows, and merge on ID."""
+    if data_dir is None:
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        data_dir = os.path.join(base_dir, "data")
+
     t1_path = os.path.join(data_dir, "table_1.csv")
     t2_path = os.path.join(data_dir, "table_2.csv")
 
@@ -65,7 +70,7 @@ def build_preprocessing_pipeline(numerical_cols: list, categorical_cols: list):
     return preprocessor
 
 
-def preprocess_data(data_dir: str):
+def preprocess_data(data_dir: str = None):
     """Full preprocessing pipeline returning X_train, X_test, y_train, y_test, preprocessor, and feature_names."""
     df = load_and_merge_data(data_dir)
 
@@ -117,6 +122,7 @@ def preprocess_data(data_dir: str):
 
 
 if __name__ == "__main__":
-    base_data = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\bmw_tasks"
-    data = preprocess_data(base_data)
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_dir = os.path.join(base_dir, "data")
+    data = preprocess_data(data_dir)
     print("Preprocessing completed successfully!")

@@ -1,15 +1,10 @@
 """
-Task 3: Descriptive Analysis and Findings for Parts.csv
+Task 3: Descriptive Analysis & Data Quality Inspection for Parts.csv
 
-Dataset: Parts.csv (998 rows, 32 columns)
-
-Highlights 3 Key Findings & Difficulties:
+Analyzes Parts.csv from data/ directory and documents 3 key findings & difficulties:
 1. Missing 'DESCRIPTION' Values: 335 out of 998 parts (33.6%) have empty DESCRIPTION columns.
-   - Solution: Generate synthetic text profiles by combining non-null technical specs (Material, Rating, Size, Characteristic, Mounting, Current, Voltage).
-2. Heterogeneous Unit Formatting & Noise: Mixed text/numeric strings ('5 X 20mm', '5x20mm', '250VAC', '300VDC', '125Cel').
-   - Solution: Regex text normalization, lowercasing, unit standardization.
-3. Pipe-separated semi-structured tags in columns like 'Application'.
-   - Solution: Tokenize pipe-separated strings into individual attribute keywords.
+2. Heterogeneous Unit Formatting & Noise: Mixed text/numeric strings ('5 X 20mm', '5x20mm', '250VAC', '300VDC').
+3. Pipe-separated semi-structured tags in attribute columns like 'Application'.
 """
 
 import os
@@ -17,8 +12,12 @@ import pandas as pd
 import numpy as np
 
 
-def analyze_parts_dataset(csv_path: str) -> dict:
+def analyze_parts_dataset(csv_path: str = None) -> dict:
     """Perform descriptive analysis on Parts.csv and output key statistical findings."""
+    if csv_path is None:
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        csv_path = os.path.join(base_dir, "data", "Parts.csv")
+
     if not os.path.exists(csv_path):
         raise FileNotFoundError(f"Parts dataset not found at {csv_path}")
 
@@ -78,5 +77,4 @@ def analyze_parts_dataset(csv_path: str) -> dict:
 
 
 if __name__ == "__main__":
-    parts_path = r"c:\Users\bvign\Desktop\BMW\genai_ml_tasks\bmw_tasks\Parts.csv"
-    analyze_parts_dataset(parts_path)
+    analyze_parts_dataset()

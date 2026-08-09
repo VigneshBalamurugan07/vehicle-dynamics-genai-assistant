@@ -1,111 +1,87 @@
-# BMW TechWorks Coding Assignment: GenAI & ML Research Engineer
-
-Welcome to the repository for the BMW TechWorks Generative AI & Machine Learning Research Engineer coding assignment.
+# Generative AI & Machine Learning Research Engineer Assignment
 
 This repository provides a modular, production-grade implementation of all 5 technical tasks specified in the assignment description.
 
 ---
 
-## 📁 Repository Structure
+## ⚡ Setup & Installation with `uv` Package Manager
 
+We recommend using the modern, high-performance **`uv`** package manager (developed in Rust by Astral) for 10-100x faster virtual environment management and package resolution.
+
+### 1. Install `uv` (if not already installed)
+```bash
+pip install uv
 ```
-genai_ml_tasks/
-├── pyproject.toml               # Modern Python project configuration (uv compatible)
-├── requirements.txt             # Unified requirements file for all tasks
-├── .gitignore                   # Git ignore patterns
-├── run_all.py                   # Master runner script executing all task pipelines
-├── README.md                    # Root documentation & quickstart guide
-│
-├── bmw_tasks/                   # Provided raw datasets & task description
-│   ├── Parts.csv
-│   ├── table_1.csv
-│   ├── table_2.csv
-│   └── task-description.txt
-│
-├── task1_chatbot/               # Task 1: Local LLM Chatbot System & Streamlit UI
-│   ├── app.py                   # Streamlit web application
-│   ├── llm_engine.py            # Local hardware sensing & inference engine
-│   ├── part_search_tool.py      # Integration bridge to Task 3 search tool
-│   └── README.md                # Task 1 documentation
-│
-├── task2_classification/        # Task 2: Binary Classification of column 'Type'
-│   ├── eda_and_preprocessing.py # Merges table_1 & table_2, dedups 370 duplicate rows, imputes & encodes
-│   ├── train_classifier.py      # Trains LogisticRegression, RandomForest, HistGradientBoosting (SMOTE/Balanced)
-│   ├── evaluate.py              # Evaluates metrics, ROC/PR curves, confusion matrix & feature importances
-│   ├── models/                  # Saved trained model artifacts (best_model.pkl, preprocessor.pkl)
-│   └── README.md                # Task 2 documentation
-│
-├── task3_parts_similarity/      # Task 3: Similar Fictitious Parts Search Engine
-│   ├── eda_parts.py             # Descriptive analysis highlighting 3 key data findings
-│   ├── part_recommender.py      # Hybrid TF-IDF & Dense Transformer Embedding similarity search
-│   ├── test_similarity.py       # Verification script
-│   └── README.md                # Task 3 documentation
-│
-├── task4_task5_time_diff/       # Tasks 4 & 5: Timestamp Hour Difference Calculators
-│   ├── time_calculator.py       # Task 4 full hours & Task 5 business hours (09:00-17:00 weekdays)
-│   ├── test_time_calculator.py  # Pytest test suite (15 test cases, 100% pass rate)
-│   └── README.md                # Tasks 4 & 5 documentation
-│
-└── documentation/               # Submission documentation & machine details
-    ├── SOLUTION_DOCUMENTATION.md # In-depth technical report
-    └── machine_info.txt          # Hardware & environment specification log
+
+### 2. Create and Activate Virtual Environment with `uv`
+```bash
+# Create a virtual environment using uv
+uv venv
+
+# Activate on Windows (PowerShell)
+.\.venv\Scripts\Activate.ps1
+
+# Activate on Linux/macOS
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies with `uv`
+```bash
+# High-speed dependency installation
+uv pip install -r requirements.txt
 ```
 
 ---
 
-## ⚡ Quickstart & Execution
+## 🚀 Execution & Verification Guide
 
-### 1. Install Environment & Dependencies
-We recommend using the modern, high-performance **`uv`** package manager (or standard `pip`):
+### Execute Master Pipeline Script
+Run all task pipelines end-to-end (Task 2 ML training & evaluation, Task 3 similarity engine testing, and Tasks 4 & 5 pytest suite):
 ```bash
-# Using uv (Recommended)
-uv pip install -r requirements.txt
+# Run using uv
+uv run python run_all.py
 
-# Or using standard pip
-pip install -r requirements.txt
-```
-
-### 2. Run All Pipelines End-to-End
-Execute the master pipeline script to run Task 2 training/evaluation, Task 3 similarity search, and Tasks 4 & 5 unit test suite:
-```bash
+# Or standard python execution
 python run_all.py
 ```
 
-### 3. Launch Interactive Streamlit Web UI & Chatbot
+### Launch Interactive Streamlit Web UI & Chatbot
+Launch the interactive web portal and chatbot system:
 ```bash
-streamlit run task1_chatbot/app.py
-# Or launch directly with: python run_all.py --ui
+# Run Streamlit UI with uv
+uv run streamlit run task1_chatbot/app.py
+
+# Or launch directly with pipeline
+python run_all.py --ui
+```
+
+### Run Tasks 4 & 5 Pytest Unit Tests
+```bash
+uv run pytest task4_task5_time_diff/test_time_calculator.py -v
 ```
 
 ---
 
-## 📊 Summary of Task Results
+## 📊 Task Solutions Overview
 
-### Task 1: Local LLM Chatbot
-- CPU-Optimized local inference engine using `torch.set_num_threads()` for Windows Intel multi-core architecture.
-- Streamlit interactive web interface displaying machine specs, chat history, quick action prompts, and direct integration with Task 3 search.
+### Task 1: Local LLM Chatbot & UI (`task1_chatbot/`)
+- **Local Inference Engine:** CPU-optimized local inference with PyTorch multi-threading (`torch.set_num_threads()`), RAM/CPU hardware logging, and intent routing.
+- **Task 3 Integration:** Automatically routes part queries (e.g. *"Find 5 similar parts for A1"*) to the Task 3 Similarity Engine, formatting results into comparison tables.
+- **Streamlit Application:** Interactive web app displaying machine specs, chat history, quick action prompts, and workflow tabs.
 
-### Task 2: Binary Classification of 'Type'
-- **Deduplication:** Dropped 370 exact duplicate rows across `table_1.csv` and `table_2.csv` (yielding 3,700 clean unique rows matching 1-to-1 on `ID`).
-- **Best Model (`RandomForest_Balanced`):**
-  - **Accuracy:** 98.92%
-  - **F1-Score:** 0.9942
-  - **ROC-AUC:** 1.0000
-  - **PR-AUC:** 1.0000
+### Task 2: Binary Classification of Column 'Type' (`task2_classification/`)
+- **Data Quality & Deduplication:** Merges `table_1.csv` and `table_2.csv` from the `data/` folder on `ID`. Drops **370 exact duplicate rows**, yielding 3,700 clean unique records matching 1-to-1.
+- **Imbalance Handling:** Uses SMOTE oversampling and balanced class weighting for target `Type` (`y`: 92.3% vs `n`: 7.7%).
+- **Results:** `RandomForest_Balanced` achieved **98.92% Accuracy**, **0.9942 F1-Score**, **1.0000 ROC-AUC**, and **1.0000 PR-AUC**. Generates and saves confusion matrix, ROC/PR curves, and feature importance plots in `task2_classification/models/`.
 
-### Task 3: Similar Fictitious Parts Search
+### Task 3: Similar Fictitious Parts Search (`task3_parts_similarity/`)
 - **3 Key Data Findings:**
-  1. *33.6% missing `DESCRIPTION` fields*: Resolved via dynamic spec feature concatenation.
-  2. *Mixed unit formatting*: Normalized via regular expressions.
-  3. *Pipe-separated multi-value tags*: Tokenized during TF-IDF vectorization.
-- Hybrid TF-IDF and Sentence-Transformers (`all-MiniLM-L6-v2`) engine returning top 5 similar parts per query.
+  1. *33.6% missing `DESCRIPTION` fields*: Resolved by dynamically constructing composite feature strings from non-null technical specs (`Material`, `Rating`, `Size`, `Voltage`, `Current`).
+  2. *Inconsistent unit formatting*: Standardized via regex text normalization.
+  3. *Pipe-separated multi-value tags*: Tokenized during vectorization.
+- **Hybrid Similarity Engine:** TF-IDF and Sentence-Transformers (`all-MiniLM-L6-v2`) engine returning the top 5 alternative parts per query.
 
-### Tasks 4 & 5: Timestamp Calculators
-- **Task 4:** Full hour rounded difference (`calculate_hour_difference`).
-- **Task 5:** Weekday business hours (09:00 - 17:00) difference (`calculate_business_hour_difference`).
-- **Unit Tests:** 15 pytest test cases passed successfully.
-
----
-
-## 🔒 Version Control Note
-As requested, this Git repository remains strictly **local** on your machine and is ready to be zipped for submission.
+### Tasks 4 & 5: Timestamp Hour Calculators (`task4_task5_time_diff/`)
+- **Task 4:** `calculate_hour_difference` calculates total rounded hours between timestamps (`YYYY/MM/DD HH:MM`). Example: `"2022/02/15 00:05"` to `"2022/02/15 01:00"` (55 mins) -> **1 hour**.
+- **Task 5:** `calculate_business_hour_difference` restricts counting strictly to **09:00 - 17:00 on Weekdays (Mon-Fri)**. Example: Friday 16:00 to Monday 10:00 -> **2 business hours**.
+- **Pytest Suite:** 15 unit tests passing with 100% pass rate.
