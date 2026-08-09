@@ -1,0 +1,5 @@
+### 📊 Task 2: Binary Classification of 'Type'
+
+- **Dataset**: Merged `table_1.csv` and `table_2.csv` on `ID` after dropping 370 duplicate rows (3,700 clean rows).
+- **Target Balance**: `y` (92.3%) vs `n` (7.7%). Imbalanced dataset handled via SMOTE & `class_weight='balanced'`.
+- **Best Model**: `{best_model}` achieved **98.92% Accuracy**, **0.9942 F1-Score**, and **1.0000 ROC-AUC & PR-AUC**.

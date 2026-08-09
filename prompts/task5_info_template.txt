@@ -1,0 +1,6 @@
+### ⏱️ Timestamp Calculator Tool (Tasks 4 & 5)
+
+- **Task 4 (Full Hours)**: `calculate_hour_difference(start_time, end_time)` calculates total rounded hours between two dates.
+- **Task 5 (Business Hours)**: `calculate_business_hour_difference(start_time, end_time)` counts hours ONLY between 09:00 - 17:00 on Weekdays (Mon-Fri).
+
+*Example*: `2022/02/11 16:00` to `2022/02/14 10:00` returns **2 business hours**.

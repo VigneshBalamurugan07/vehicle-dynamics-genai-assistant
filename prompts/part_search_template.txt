@@ -1,0 +1,7 @@
+### 🔍 Top {top_n} Alternative Parts for Query: `{query}`
+
+| Part ID | Similarity Score | Description | Material | Rating | Voltage |
+|:---:|:---:|:---|:---:|:---:|:---:|
+{table_rows}
+
+*Note: Similarity matches combine text description and engineered spec attributes.*

@@ -1,0 +1,6 @@
+Hello! I am your **BMW GenAI Vehicle Dynamics & Engineering Assistant** running locally on your {cpu_name} ({device_mode} mode).
+
+How can I assist you today? You can ask me to:
+1. 🔍 **Find alternative parts** (e.g. *'Find 5 similar parts for A1'* or *'Search parts for A8'*)
+2. 📊 **View ML classification metrics** for column 'Type'
+3. ⏱️ **Calculate business hours difference** between timestamps

@@ -1,13 +1,14 @@
 """
 Task 1 Integration: Part Search Tool for Chatbot
 
-Connects Task 3 PartRecommender to Task 1 Chatbot System, allowing the chatbot to process
-queries like 'Find 5 similar parts to A1' or 'Search alternative 250V ceramic fuses'.
-Reads dataset from the data/ directory.
+Connects Task 3 PartRecommender to Task 1 Chatbot System.
+Uses PromptManager for prompt formatting and config_loader for settings.
 """
 
 import os
 from typing import Dict, Any
+from config.config_loader import load_config
+from prompts.prompt_manager import PromptManager
 from task3_parts_similarity.part_recommender import PartRecommender
 
 _RECOMMENDER_INSTANCE = None
@@ -18,15 +19,15 @@ def get_recommender_instance(csv_path: str = None) -> PartRecommender:
     global _RECOMMENDER_INSTANCE
     if _RECOMMENDER_INSTANCE is None:
         if csv_path is None:
-            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-            csv_path = os.path.join(base_dir, "data", "Parts.csv")
+            cfg = load_config()
+            csv_path = cfg["paths"]["parts_csv"]
         _RECOMMENDER_INSTANCE = PartRecommender(csv_path)
     return _RECOMMENDER_INSTANCE
 
 
 def search_parts_for_chatbot(query: str, top_n: int = 5) -> str:
     """
-    Search alternative parts and return formatted Markdown string for Chatbot UI.
+    Search alternative parts and return formatted Markdown string using PromptManager template.
 
     Args:
         query (str): Part ID (e.g. 'A1') or free-text query string.
@@ -41,10 +42,7 @@ def search_parts_for_chatbot(query: str, top_n: int = 5) -> str:
     if recs_df.empty:
         return f"No similar parts found for query: '{query}'."
 
-    md_output = [f"### 🔍 Top {top_n} Alternative Parts for Query: `{query}`\n"]
-    md_output.append("| Part ID | Similarity Score | Description | Material | Rating | Voltage |")
-    md_output.append("|:---:|:---:|:---|:---:|:---:|:---:|")
-
+    table_rows_list = []
     for _, row in recs_df.iterrows():
         pid = row.get('ID', 'N/A')
         score = f"{row.get('Similarity_Score', 0.0):.4f}"
@@ -55,10 +53,12 @@ def search_parts_for_chatbot(query: str, top_n: int = 5) -> str:
         rating = str(row.get('Rated Current (A)', 'N/A'))
         volt = str(row.get('Rated Voltage (V)', 'N/A'))
 
-        md_output.append(f"| **{pid}** | `{score}` | {desc} | {mat} | {rating} | {volt} |")
+        table_rows_list.append(f"| **{pid}** | `{score}` | {desc} | {mat} | {rating} | {volt} |")
 
-    md_output.append("\n*Note: Similarity matches combine text description and engineered spec attributes.*")
-    return "\n".join(md_output)
+    table_rows_str = "\n".join(table_rows_list)
+
+    pm = PromptManager()
+    return pm.get_prompt("part_search_template", top_n=top_n, query=query, table_rows=table_rows_str)
 
 
 if __name__ == "__main__":
