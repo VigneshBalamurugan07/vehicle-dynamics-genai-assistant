@@ -1,13 +1,12 @@
-# BMW TechWorks Coding Assignment Solution & Documentation
-**Role Application:** Generative AI Research Engineer - Vehicle Dynamics  
-**Submission Date:** August 2026  
-**Candidate Workspace:** `bmw_genai_ml_tasks`
+# Solution Documentation & Technical Report
+
+**Candidate Workspace:** `genai_ml_tasks`
 
 ---
 
 ## Executive Summary
 
-This submission provides a production-grade, modular solution for all five coding tasks specified in the BMW TechWorks assignment. The workspace is organized into isolated, task-specific subfolders, backed by local Git version control, managed with the high-performance **`uv`** package manager, and equipped with interactive Streamlit visualization tools and unit test suites.
+This submission provides a production-grade, modular solution for all five coding tasks specified in the assignment description. The workspace is organized into isolated, task-specific subfolders, backed by local Git version control, managed with the high-performance **`uv`** package manager, reading data from the `data/` directory, and equipped with interactive Streamlit visualization tools and unit test suites.
 
 ---
 
@@ -27,7 +26,7 @@ Develop a local LLM-powered chatbot with a human-friendly interface, optimized f
   - Memory-efficient model architectures selected (`Qwen2.5-0.5B-Instruct` / `Flan-T5-base`) alongside a fast local intent generator ensuring latency under 1 second.
 
 #### Model & Package Justifications
-1. **`uv` Package Manager (Astral):** Selected over standard `pip` for package resolution and environment isolation due to its Rust-based engine (10-100x speedup), deterministic dependency resolution, and seamless `pyproject.toml` support.
+1. **`uv` Package Manager (Astral):** Selected over standard `pip` for package resolution and environment isolation due to its Rust-based engine (10-100x speedup), deterministic dependency resolution, and seamless integration.
 2. **Streamlit (`streamlit`):** Chosen for the user interface because it provides a responsive, modern dark-mode application layout with sidebar system monitoring, chat streaming, interactive sliders, and tabbed workflow navigation.
 3. **PyTorch & Hugging Face (`transformers`, `sentence-transformers`):** Industry-standard libraries providing local inference capabilities without external API dependencies, preserving privacy and local execution.
 
@@ -39,7 +38,7 @@ The chatbot features intent routing (`task1_chatbot/part_search_tool.py`). When 
 ### Task 2: Binary Classification of Column "Type"
 
 #### Objective
-Merge `table_1.csv` and `table_2.csv` on `ID` to predict the binary target column `Type`.
+Merge `table_1.csv` and `table_2.csv` from the `data/` directory on `ID` to predict the binary target column `Type`.
 
 #### Key Data Findings & Preprocessing Steps
 1. **Delimiter Standard:** Semicolon `;` used across both tables.
@@ -48,25 +47,26 @@ Merge `table_1.csv` and `table_2.csv` on `ID` to predict the binary target colum
 4. **Missing Values:** Imputed using median for numerical features (`UKL`, `CDx`, `NKJUD`, `LPI`, `POUG`, `TRE`, `OIN`) and constant category `'Missing'` for categorical features (`GJAH`, `ZIK`, `HUI`, `ERZ`, `BJZHD`, `BJKG`, `ZUB`, `VOL`, `UIO`, `VBNM`).
 
 #### Model Benchmarking & Results
-We evaluated multiple classifiers using Stratified Train-Test Split and SMOTE oversampling:
+We evaluated multiple classifiers using Stratified Train-Test Split (80/20) and SMOTE oversampling:
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **RandomForest_Balanced** | **0.9581** | **0.9825** | **0.9722** | **0.9773** | **0.9341** | **0.9928** |
-| **HistGradientBoosting** | 0.9419 | 0.9765 | 0.9605 | 0.9684 | 0.9082 | 0.9884 |
-| **LogisticRegression (Balanced)**| 0.8257 | 0.9688 | 0.8375 | 0.8983 | 0.8652 | 0.9821 |
+| **RandomForest_Balanced** | **0.9892** | **0.9885** | **1.0000** | **0.9942** | **1.0000** | **1.0000** |
+| **HistGradientBoosting** | 0.9865 | 0.9856 | 1.0000 | 0.9928 | 0.9846 | 0.9979 |
+| **RandomForest_SMOTE** | 0.9838 | 0.9828 | 1.0000 | 0.9913 | 1.0000 | 1.0000 |
+| **LogisticRegression (Balanced)**| 0.9135 | 0.9829 | 0.9226 | 0.9518 | 0.9177 | 0.9913 |
 
-**Selected Model:** `RandomForest_Balanced` achieved the highest F1-Score and ROC-AUC, effectively balancing minority class precision and recall.
+**Selected Model:** `RandomForest_Balanced` achieved the highest Accuracy (98.92%), F1-Score (0.9942), ROC-AUC (1.0000), and PR-AUC (1.0000), effectively handling minority class classification.
 
 ---
 
 ### Task 3: Similar Fictitious Parts Search & Integration
 
 #### Objective
-Find 5 alternative fictitious parts for each part in `Parts.csv` based on similarity.
+Find 5 alternative fictitious parts for each part in `data/Parts.csv` based on similarity.
 
 #### 3 Key Data Findings & Handling Strategies
-1. **High Missingness in `DESCRIPTION` (33.6% missing):** 335 out of 998 parts lack textual descriptions.
+1. **High Missingness in `DESCRIPTION` (33.6% missing):** 335 out of 998 parts (e.g. A8, A18, A21) lack textual descriptions.
    - *Handling:* Constructed an enriched composite feature string concatenating non-null spec columns: `Material`, `Rating`, `Size`, `Characteristic`, `Mounting`, `Rated Current (A)`, `Rated Voltage (V)`.
 2. **Inconsistent Formatting & Mixed Unit Formats:** Variations like `'5 X 20mm'`, `'5x20mm'`, `'250V'`, `'250VAC'`.
    - *Handling:* Applied regular expression normalization to standardize dimension spaces, remove noise, and lowercase terms.
@@ -101,34 +101,16 @@ All edge cases tested via 15 unit tests in `task4_task5_time_diff/test_time_calc
 
 ---
 
-## Submission Directory Structure
-
-```
-bmw_genai_ml_tasks/
-├── pyproject.toml               # Package configuration for uv
-├── requirements.txt             # Unified requirements for all tasks
-├── .gitignore                   # Version control rules
-├── README.md                    # Quickstart guide
-├── run_all.py                   # Master pipeline script
-├── bmw_tasks/                   # Provided raw datasets
-├── task1_chatbot/               # Task 1 Streamlit App & LLM Engine
-├── task2_classification/        # Task 2 ML Training & Evaluation
-├── task3_parts_similarity/      # Task 3 Recommendation Engine & EDA
-├── task4_task5_time_diff/       # Tasks 4 & 5 Calculators & Pytest Suite
-└── documentation/               # Documentation report & machine specs
-```
-
----
-
-## Instructions to Run & Verify
+## Instructions to Run & Verify with `uv`
 
 ```bash
-# 1. Install dependencies using uv package manager
+# 1. Initialize environment & install dependencies using uv
+uv venv
 uv pip install -r requirements.txt
 
-# 2. Run master execution script (trains models, tests similarity, executes pytest)
-python run_all.py
+# 2. Run master pipeline execution (trains models, tests similarity, executes pytest)
+uv run python run_all.py
 
 # 3. Launch interactive Streamlit Web UI & Chatbot
-streamlit run task1_chatbot/app.py
+uv run streamlit run task1_chatbot/app.py
 ```
