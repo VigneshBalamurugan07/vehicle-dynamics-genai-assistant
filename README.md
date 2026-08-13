@@ -1,6 +1,61 @@
-# Generative AI & Machine Learning Research Engineer Assignment
+# Vehicle Dynamics GenAI Assistant & Predictive ML Platform
 
-This repository provides a modular, production-grade implementation of all 5 technical tasks specified in the assignment description.
+An enterprise-grade, modular platform combining a **local CPU-optimized LLM chatbot**, **predictive machine learning classifiers**, **hybrid semantic parts recommendation engines**, and **business timestamp analytics** for vehicle dynamics and automotive engineering applications.
+
+---
+
+## 🎯 Project Purpose & Context
+
+Modern automotive and vehicle dynamics engineering requires synthesizing heterogeneous data—from telemetry sensor logs and technical part catalogs to operational schedules and automated diagnostics. 
+
+This repository provides a modular, production-ready solution featuring:
+- **Interactive Conversational AI (Task 1):** A Streamlit-powered Web UI running local CPU-optimized open-weight LLMs (Flan-T5 / Qwen2.5) with PyTorch multi-threading tuning (`torch.set_num_threads()`), real-time hardware monitoring, an external prompt management layer, and intent routing.
+- **Predictive Telemetry Classifier (Task 2):** Data preprocessing, 370 duplicate row deduplication, and class-imbalance handling (SMOTE & balanced weighting) for vehicle component classification. Reached **98.92% Accuracy** and **0.9942 F1-Score** using `RandomForest_Balanced`.
+- **Hybrid Parts Similarity Search Engine (Task 3):** Exploratory data analysis identifying 3 key data challenges (including 33.6% missing descriptions), resolved by synthesizing composite attribute profiles and applying hybrid TF-IDF + Sentence-Transformers (`all-MiniLM-L6-v2`) embeddings to return top 5 alternative parts.
+- **Business Hours & Workday Calculators (Tasks 4 & 5):** Precision timestamp calculation functions for full rounded hours and weekday business windows (09:00 - 17:00 Mon-Fri), verified with a 15-case Pytest suite (100% pass rate).
+
+---
+
+## 📂 Repository Structure
+
+```
+vehicle-dynamics-genai-assistant/
+├── config/                         # Centralized Configuration & Secrets Manager
+│   ├── config.json                 # Model hyperparameters, paths, and secret keys
+│   └── config_loader.py            # Environment & JSON config parser
+├── data/                           # Datasets Directory
+│   ├── Parts.csv                   # Fictitious parts dataset (998 rows, 32 attributes)
+│   ├── table_1.csv                 # Vehicle telemetry dataset (part 1)
+│   └── table_2.csv                 # Vehicle telemetry dataset (part 2)
+├── documentation/                  # Comprehensive Technical Reports
+│   ├── SOLUTION_DOCUMENTATION.md   # Architectural design, benchmark tables & metrics
+│   └── machine_info.txt            # System hardware specifications log
+├── prompts/                        # Decoupled External Prompt Layer
+│   ├── prompt_manager.py           # Dynamic prompt loader & formatter
+│   ├── system_prompt.txt           # Assistant persona system prompt
+│   └── part_search_template.txt    # Markdown table prompt template
+├── task1_chatbot/                  # Task 1: Local LLM Engine & Streamlit Web UI
+│   ├── app.py                      # Interactive Streamlit Web Portal
+│   ├── llm_engine.py               # Local CPU/GPU PyTorch inference engine
+│   └── part_search_tool.py         # Chatbot tool wrapper for Task 3 search
+├── task2_classification/           # Task 2: Binary ML Classifier & Evaluation
+│   ├── eda_and_preprocessing.py    # Merging, deduplication & preprocessing pipeline
+│   ├── train_classifier.py         # Model training harness (RF, HistGB, LogReg)
+│   ├── evaluate.py                 # Diagnostic visualization generator (ROC/PR/FI)
+│   └── models/                     # Saved model artifacts (.pkl) & metrics CSV
+├── task3_parts_similarity/         # Task 3: Descriptive Analysis & Search Engine
+│   ├── eda_parts.py                # Attribute missingness & dataset analysis
+│   ├── part_recommender.py         # Hybrid TF-IDF + Sentence-Transformers engine
+│   └── test_similarity.py          # Similarity verification harness
+├── task4_task5_time_diff/          # Tasks 4 & 5: Timestamp Calculators
+│   ├── time_calculator.py          # Hour & business hour difference logic
+│   └── test_time_calculator.py     # 15-case Pytest unit test suite
+├── .gitignore                      # Git tracking exclusions
+├── pyproject.toml                  # Project metadata & build tool configuration
+├── README.md                       # Main repository documentation & guide
+├── requirements.txt                # Unified dependency requirements
+└── run_all.py                      # Master pipeline execution script
+```
 
 ---
 
@@ -62,7 +117,7 @@ uv run pytest task4_task5_time_diff/test_time_calculator.py -v
 
 ---
 
-## 📊 Task Solutions Overview
+## 📊 Detailed Task Solutions Overview
 
 ### Task 1: Local LLM Chatbot & UI (`task1_chatbot/`)
 - **Local Inference Engine:** CPU-optimized local inference with PyTorch multi-threading (`torch.set_num_threads()`), RAM/CPU hardware logging, and intent routing.
