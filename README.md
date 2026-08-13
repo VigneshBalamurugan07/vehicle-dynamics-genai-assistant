@@ -4,7 +4,7 @@ An enterprise-grade, modular platform combining a **local CPU-optimized LLM chat
 
 ---
 
-## 🎯 Project Purpose & Context
+## 🎯 Product Scope & Key Capabilities
 
 Modern automotive and vehicle dynamics engineering requires synthesizing heterogeneous data—from telemetry sensor logs and technical part catalogs to operational schedules and automated diagnostics. 
 
